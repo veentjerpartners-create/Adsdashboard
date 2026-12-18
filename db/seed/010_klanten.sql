@@ -239,3 +239,25 @@ SELECT c.id, 'zdsloopwerken.nl', 'ZD Sloop-Grondwerken', 'xqpedydg',
        '13be810edf848935f754792f48560c24', 'Europe/Amsterdam'
 FROM client c WHERE c.slug = 'zd-sloop-grondwerken'
 ON CONFLICT (domain) DO NOTHING;
+
+-- ---------- De Beton Expert B.V. (18-12-2026) -------------------------------
+-- Betonbedrijf in Kerkrade (debetonexpert.nl, statische HTML op Vercel),
+-- werkgebied Limburg en Oost-Brabant. Nog geen GA4 en geen cookiemelding:
+-- snippet met OPSLAG_NA_TOESTEMMING = true, dus cookieloos tellen. Meet
+-- WhatsApp-, bel- en mailkliks en het offerteformulier (na geslaagde
+-- Formspree-verzending). Google Ads-account volgt (test Noord-Brabant, start
+-- januari 2027); dan komt ads_account + ads_conversion_id erbij.
+-- De sleutel staat vast omdat hij al in js/mi-collect.js van de site staat.
+INSERT INTO client (name, slug, status, currency, timezone)
+VALUES ('De Beton Expert B.V.', 'de-beton-expert', 'active', 'EUR', 'Europe/Amsterdam')
+ON CONFLICT (slug) DO UPDATE SET name = EXCLUDED.name;
+
+INSERT INTO client_portal_settings (client_id, portal_enabled)
+SELECT id, false FROM client WHERE slug = 'de-beton-expert'
+ON CONFLICT (client_id) DO NOTHING;
+
+INSERT INTO website (client_id, domain, label, formspree_endpoint, collector_key, timezone)
+SELECT c.id, 'debetonexpert.nl', 'De Beton Expert', 'xqerlnzg',
+       '2934b77b143af706ce5ede2315b65928', 'Europe/Amsterdam'
+FROM client c WHERE c.slug = 'de-beton-expert'
+ON CONFLICT (domain) DO NOTHING;
